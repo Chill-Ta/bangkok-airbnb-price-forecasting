@@ -1,11 +1,11 @@
 # Bangkok Airbnb Dynamic Pricing Engine
 
-A full-stack machine learning web application that predicts nightly Airbnb prices in Bangkok (THB) using **LightGBM** served via a **FastAPI** backend and a **Next.js 15** frontend deployed on **Vercel**.
+A full-stack machine learning web application that predicts nightly Airbnb prices in Bangkok (THB) using **LightGBM** served via a **FastAPI** backend and a **Next.js 15** frontend.
 
 ## Architecture
 
 ```text
-Next.js 15 Frontend (Vercel)  ──REST / Multipart──▶  FastAPI Backend (ml/api.py)
+Next.js 15 Frontend           ──REST / Multipart──▶  FastAPI Backend (ml/api.py)
   • Single-Listing Estimator                           • 4 LightGBM models (joblib, 1.24 MB total)
   • Batch CSV Upload & Auto-Router                     • Dual-Model Auto-Routing (Forecast / Cold-Start)
   • Benchmarks & Insights Dashboard                    • CQR P10–P90 Intervals & Counterfactual Attribution
@@ -120,20 +120,3 @@ cd ml
 .\.venv\Scripts\Activate.ps1
 python train.py
 ```
-
----
-
-## Deployment
-
-1. **Backend (FastAPI on Render / Railway / Fly.io):**
-   - Root Directory: `ml`
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn api:app --host 0.0.0.0 --port $PORT`
-   - Optional Env Var: `ALLOWED_ORIGINS=https://your-app.vercel.app`
-2. **Frontend (Next.js on Vercel):**
-   - Import the repository in [Vercel](https://vercel.com/new)
-   - Set **Root Directory** to `web`
-   - Add Environment Variable:
-     ```env
-     NEXT_PUBLIC_API_URL=https://your-fastapi-backend.onrender.com
-     ```
