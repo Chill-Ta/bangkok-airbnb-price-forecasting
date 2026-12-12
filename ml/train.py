@@ -38,7 +38,7 @@ from preprocessing import (
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = BASE_DIR.parent / "dataset"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
 WEB_PUBLIC_DIR = BASE_DIR.parent / "web" / "public" / "models"
 
