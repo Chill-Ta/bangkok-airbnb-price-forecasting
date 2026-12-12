@@ -1,0 +1,15 @@
+# Python ML environment & raw data
+ml/.venv/
+ml/__pycache__/
+ml/data/
+*.pyc
+
+# Next.js
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+web/.env.local
+*.tsbuildinfo
+.DS_Store
+*.log

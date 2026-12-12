@@ -1,0 +1,891 @@
+{
+  "version": "2.0.0",
+  "reference_date": "2022-08-01",
+  "clip_min": 100.0,
+  "clip_max": 20000.0,
+  "valuation_features": [
+    "accommodates",
+    "beds",
+    "bathrooms",
+    "is_shared_bath",
+    "latitude",
+    "longitude",
+    "num_amenities",
+    "has_pool",
+    "has_gym",
+    "has_kitchen",
+    "has_air_conditioning",
+    "has_parking",
+    "has_wifi",
+    "host_is_superhost",
+    "host_identity_verified",
+    "instant_bookable",
+    "years_as_host",
+    "host_response_rate",
+    "host_acceptance_rate",
+    "host_response_time_ordinal",
+    "host_response_time_missing",
+    "review_scores_rating",
+    "review_missing",
+    "minimum_nights",
+    "maximum_nights",
+    "available",
+    "day_of_week",
+    "is_weekend",
+    "is_holiday_weekend",
+    "room_type_Entire home/apt",
+    "room_type_Hotel room",
+    "room_type_Private room",
+    "room_type_Shared room",
+    "neighbourhood_cleansed_te",
+    "property_type_grouped_te"
+  ],
+  "forecast_features": [
+    "accommodates",
+    "beds",
+    "bathrooms",
+    "is_shared_bath",
+    "latitude",
+    "longitude",
+    "num_amenities",
+    "has_pool",
+    "has_gym",
+    "has_kitchen",
+    "has_air_conditioning",
+    "has_parking",
+    "has_wifi",
+    "host_is_superhost",
+    "host_identity_verified",
+    "instant_bookable",
+    "years_as_host",
+    "host_response_rate",
+    "host_acceptance_rate",
+    "host_response_time_ordinal",
+    "host_response_time_missing",
+    "review_scores_rating",
+    "review_missing",
+    "minimum_nights",
+    "maximum_nights",
+    "available",
+    "day_of_week",
+    "is_weekend",
+    "is_holiday_weekend",
+    "room_type_Entire home/apt",
+    "room_type_Hotel room",
+    "room_type_Private room",
+    "room_type_Shared room",
+    "neighbourhood_cleansed_te",
+    "property_type_grouped_te",
+    "hist_last_price",
+    "hist_last_7d_mean",
+    "hist_last_7d_median",
+    "hist_mean_price",
+    "hist_median_price",
+    "hist_std_price",
+    "hist_min_price",
+    "hist_max_price",
+    "hist_price_range",
+    "hist_price_cv",
+    "hist_n_unique",
+    "hist_trend_ratio",
+    "hist_weekend_mean",
+    "hist_weekday_mean",
+    "hist_weekend_ratio",
+    "hist_dow_price"
+  ],
+  "hist_features": [
+    "hist_last_price",
+    "hist_last_7d_mean",
+    "hist_last_7d_median",
+    "hist_mean_price",
+    "hist_median_price",
+    "hist_std_price",
+    "hist_min_price",
+    "hist_max_price",
+    "hist_price_range",
+    "hist_price_cv",
+    "hist_n_unique",
+    "hist_trend_ratio",
+    "hist_weekend_mean",
+    "hist_weekday_mean",
+    "hist_weekend_ratio",
+    "hist_dow_price"
+  ],
+  "valuation_transform": "log1p",
+  "valuation_smearing": 1.0664,
+  "valuation_cqr_q": 0.03642,
+  "cold_start_coverage_pct": 80.0,
+  "forecast_transform": "none",
+  "forecast_dynamic_rmse": 150.4,
+  "forecast_dyn_p80_pct": 0.0206,
+  "forecast_all_p90_thb": 14.6,
+  "room_types": [
+    "Entire home/apt",
+    "Hotel room",
+    "Private room",
+    "Shared room"
+  ],
+  "global_mean": 1738.7412,
+  "global_median": 1200.0,
+  "medians": {
+    "accommodates": 2.0,
+    "beds": 1.0,
+    "bathrooms": 1.0,
+    "latitude": 13.7386,
+    "longitude": 100.56162,
+    "years_as_host": 5.36893,
+    "host_response_rate": 1.0,
+    "host_acceptance_rate": 1.0,
+    "review_scores_rating": 4.8,
+    "minimum_nights": 1.0,
+    "maximum_nights": 1125.0
+  },
+  "kept_property_types": [
+    "Entire condo",
+    "Entire home",
+    "Entire loft",
+    "Entire rental unit",
+    "Entire serviced apartment",
+    "Entire townhouse",
+    "Private room",
+    "Private room in bed and breakfast",
+    "Private room in condo",
+    "Private room in guest suite",
+    "Private room in guesthouse",
+    "Private room in home",
+    "Private room in hostel",
+    "Private room in rental unit",
+    "Private room in serviced apartment",
+    "Private room in townhouse",
+    "Room in aparthotel",
+    "Room in bed and breakfast",
+    "Room in boutique hotel",
+    "Room in hostel",
+    "Room in hotel",
+    "Room in serviced apartment",
+    "Shared room in bed and breakfast",
+    "Shared room in hostel",
+    "Shared room in rental unit"
+  ],
+  "neighbourhood_te": {
+    "Bang Bon": 1702.0344,
+    "Bang Kapi": 1368.8839,
+    "Bang Khae": 1841.8489,
+    "Bang Khen": 1385.7389,
+    "Bang Kho laen": 1945.7902,
+    "Bang Khun thain": 2167.8824,
+    "Bang Na": 1418.4263,
+    "Bang Phlat": 1276.3828,
+    "Bang Rak": 1961.2017,
+    "Bang Sue": 1412.1493,
+    "Bangkok Noi": 2090.1302,
+    "Bangkok Yai": 1992.7795,
+    "Bueng Kum": 1733.4163,
+    "Chatu Chak": 1516.8166,
+    "Chom Thong": 1613.9632,
+    "Din Daeng": 1379.8005,
+    "Don Mueang": 1339.7248,
+    "Dusit": 1713.7101,
+    "Huai Khwang": 1630.3829,
+    "Khan Na Yao": 1677.2596,
+    "Khlong Sam Wa": 1987.1423,
+    "Khlong San": 1789.8477,
+    "Khlong Toei": 1862.5614,
+    "Lak Si": 1253.3387,
+    "Lat Krabang": 1323.9535,
+    "Lat Phrao": 2680.0229,
+    "Min Buri": 1483.9758,
+    "Nong Chok": 2542.3288,
+    "Nong Khaem": 1526.1493,
+    "Parthum Wan": 2459.0125,
+    "Phasi Charoen": 1264.2314,
+    "Phaya Thai": 1779.3996,
+    "Phra Khanong": 1406.0031,
+    "Phra Nakhon": 1541.8434,
+    "Pom Prap Sattru Phai": 1717.0021,
+    "Pra Wet": 1532.7938,
+    "Rat Burana": 1609.8326,
+    "Ratchathewi": 1721.0954,
+    "Sai Mai": 1647.6045,
+    "Samphanthawong": 2327.2746,
+    "Saphan Sung": 2184.6384,
+    "Sathon": 1608.61,
+    "Suanluang": 1596.4283,
+    "Taling Chan": 2231.5295,
+    "Thawi Watthana": 1597.1968,
+    "Thon buri": 1355.8356,
+    "Thung khru": 1646.0562,
+    "Vadhana": 2173.6328,
+    "Wang Thong Lang": 1539.0216,
+    "Yan na wa": 2110.9221
+  },
+  "property_type_te": {
+    "Entire condo": 1555.5576,
+    "Entire home": 3314.7011,
+    "Entire loft": 1888.8073,
+    "Entire rental unit": 1751.3913,
+    "Entire serviced apartment": 2497.7091,
+    "Entire townhouse": 3301.4887,
+    "Other": 1957.038,
+    "Private room": 1490.2667,
+    "Private room in bed and breakfast": 1735.5223,
+    "Private room in condo": 1570.966,
+    "Private room in guest suite": 1261.1038,
+    "Private room in guesthouse": 1393.8499,
+    "Private room in home": 1583.6792,
+    "Private room in hostel": 1509.2815,
+    "Private room in rental unit": 1474.7544,
+    "Private room in serviced apartment": 1713.7483,
+    "Private room in townhouse": 1196.028,
+    "Room in aparthotel": 2396.7715,
+    "Room in bed and breakfast": 1660.3633,
+    "Room in boutique hotel": 2142.5241,
+    "Room in hostel": 1161.0071,
+    "Room in hotel": 2277.0399,
+    "Room in serviced apartment": 2630.1598,
+    "Shared room in bed and breakfast": 788.0501,
+    "Shared room in hostel": 670.5963,
+    "Shared room in rental unit": 1410.2918
+  },
+  "districts": [
+    {
+      "name": "Bang Bon",
+      "lat": 13.65277,
+      "lon": 100.38447,
+      "median_price": 1395.0,
+      "mean_price": 1518.5,
+      "listing_count": 4,
+      "te_value": 1702.0344
+    },
+    {
+      "name": "Bang Kapi",
+      "lat": 13.75891,
+      "lon": 100.63563,
+      "median_price": 888.0,
+      "mean_price": 1342.7,
+      "listing_count": 283,
+      "te_value": 1368.8839
+    },
+    {
+      "name": "Bang Khae",
+      "lat": 13.70915,
+      "lon": 100.39589,
+      "median_price": 990.0,
+      "mean_price": 1862.1,
+      "listing_count": 102,
+      "te_value": 1841.8489
+    },
+    {
+      "name": "Bang Khen",
+      "lat": 13.87258,
+      "lon": 100.60846,
+      "median_price": 899.0,
+      "mean_price": 1331.8,
+      "listing_count": 131,
+      "te_value": 1385.7389
+    },
+    {
+      "name": "Bang Kho laen",
+      "lat": 13.70037,
+      "lon": 100.51039,
+      "median_price": 1096.5,
+      "mean_price": 1975.8,
+      "listing_count": 138,
+      "te_value": 1945.7902
+    },
+    {
+      "name": "Bang Khun thain",
+      "lat": 13.65444,
+      "lon": 100.43431,
+      "median_price": 1245.0,
+      "mean_price": 2525.5,
+      "listing_count": 24,
+      "te_value": 2167.8824
+    },
+    {
+      "name": "Bang Na",
+      "lat": 13.66515,
+      "lon": 100.60865,
+      "median_price": 900.0,
+      "mean_price": 1409.1,
+      "listing_count": 685,
+      "te_value": 1418.4263
+    },
+    {
+      "name": "Bang Phlat",
+      "lat": 13.79263,
+      "lon": 100.50102,
+      "median_price": 800.0,
+      "mean_price": 1236.9,
+      "listing_count": 234,
+      "te_value": 1276.3828
+    },
+    {
+      "name": "Bang Rak",
+      "lat": 13.72575,
+      "lon": 100.525,
+      "median_price": 1500.0,
+      "mean_price": 1966.2,
+      "listing_count": 896,
+      "te_value": 1961.2017
+    },
+    {
+      "name": "Bang Sue",
+      "lat": 13.8207,
+      "lon": 100.52875,
+      "median_price": 900.0,
+      "mean_price": 1390.9,
+      "listing_count": 308,
+      "te_value": 1412.1493
+    },
+    {
+      "name": "Bangkok Noi",
+      "lat": 13.76111,
+      "lon": 100.47918,
+      "median_price": 1200.0,
+      "mean_price": 2143.0,
+      "listing_count": 133,
+      "te_value": 2090.1302
+    },
+    {
+      "name": "Bangkok Yai",
+      "lat": 13.7345,
+      "lon": 100.477,
+      "median_price": 1300.0,
+      "mean_price": 2041.6,
+      "listing_count": 104,
+      "te_value": 1992.7795
+    },
+    {
+      "name": "Bueng Kum",
+      "lat": 13.80424,
+      "lon": 100.65031,
+      "median_price": 1080.0,
+      "mean_price": 1731.2,
+      "listing_count": 47,
+      "te_value": 1733.4163
+    },
+    {
+      "name": "Chatu Chak",
+      "lat": 13.81745,
+      "lon": 100.56812,
+      "median_price": 1024.0,
+      "mean_price": 1508.8,
+      "listing_count": 552,
+      "te_value": 1516.8166
+    },
+    {
+      "name": "Chom Thong",
+      "lat": 13.70293,
+      "lon": 100.4665,
+      "median_price": 960.0,
+      "mean_price": 1577.8,
+      "listing_count": 69,
+      "te_value": 1613.9632
+    },
+    {
+      "name": "Din Daeng",
+      "lat": 13.77323,
+      "lon": 100.56857,
+      "median_price": 1000.0,
+      "mean_price": 1364.4,
+      "listing_count": 465,
+      "te_value": 1379.8005
+    },
+    {
+      "name": "Don Mueang",
+      "lat": 13.925,
+      "lon": 100.58692,
+      "median_price": 850.0,
+      "mean_price": 1306.6,
+      "listing_count": 241,
+      "te_value": 1339.7248
+    },
+    {
+      "name": "Dusit",
+      "lat": 13.77293,
+      "lon": 100.50473,
+      "median_price": 1201.5,
+      "mean_price": 1708.6,
+      "listing_count": 98,
+      "te_value": 1713.7101
+    },
+    {
+      "name": "Huai Khwang",
+      "lat": 13.76933,
+      "lon": 100.57845,
+      "median_price": 1080.0,
+      "mean_price": 1628.5,
+      "listing_count": 1164,
+      "te_value": 1630.3829
+    },
+    {
+      "name": "Khan Na Yao",
+      "lat": 13.83388,
+      "lon": 100.66927,
+      "median_price": 980.0,
+      "mean_price": 1655.7,
+      "listing_count": 57,
+      "te_value": 1677.2596
+    },
+    {
+      "name": "Khlong Sam Wa",
+      "lat": 13.86349,
+      "lon": 100.71388,
+      "median_price": 1200.0,
+      "mean_price": 2129.1,
+      "listing_count": 35,
+      "te_value": 1987.1423
+    },
+    {
+      "name": "Khlong San",
+      "lat": 13.72068,
+      "lon": 100.50203,
+      "median_price": 1300.0,
+      "mean_price": 1792.4,
+      "listing_count": 398,
+      "te_value": 1789.8477
+    },
+    {
+      "name": "Khlong Toei",
+      "lat": 13.72379,
+      "lon": 100.57,
+      "median_price": 1350.0,
+      "mean_price": 1863.7,
+      "listing_count": 2089,
+      "te_value": 1862.5614
+    },
+    {
+      "name": "Lak Si",
+      "lat": 13.89833,
+      "lon": 100.55321,
+      "median_price": 925.0,
+      "mean_price": 1224.1,
+      "listing_count": 332,
+      "te_value": 1253.3387
+    },
+    {
+      "name": "Lat Krabang",
+      "lat": 13.72089,
+      "lon": 100.73581,
+      "median_price": 850.0,
+      "mean_price": 1285.9,
+      "listing_count": 218,
+      "te_value": 1323.9535
+    },
+    {
+      "name": "Lat Phrao",
+      "lat": 13.81901,
+      "lon": 100.61063,
+      "median_price": 1300.0,
+      "mean_price": 3010.3,
+      "listing_count": 57,
+      "te_value": 2680.0229
+    },
+    {
+      "name": "Min Buri",
+      "lat": 13.79676,
+      "lon": 100.71954,
+      "median_price": 970.0,
+      "mean_price": 1411.2,
+      "listing_count": 70,
+      "te_value": 1483.9758
+    },
+    {
+      "name": "Nong Chok",
+      "lat": 13.84011,
+      "lon": 100.83851,
+      "median_price": 3000.0,
+      "mean_price": 3388.2,
+      "listing_count": 19,
+      "te_value": 2542.3288
+    },
+    {
+      "name": "Nong Khaem",
+      "lat": 13.70494,
+      "lon": 100.34122,
+      "median_price": 670.0,
+      "mean_price": 1302.4,
+      "listing_count": 19,
+      "te_value": 1526.1493
+    },
+    {
+      "name": "Parthum Wan",
+      "lat": 13.74181,
+      "lon": 100.5417,
+      "median_price": 1900.0,
+      "mean_price": 2492.5,
+      "listing_count": 430,
+      "te_value": 2459.0125
+    },
+    {
+      "name": "Phasi Charoen",
+      "lat": 13.71553,
+      "lon": 100.4504,
+      "median_price": 900.0,
+      "mean_price": 1205.3,
+      "listing_count": 161,
+      "te_value": 1264.2314
+    },
+    {
+      "name": "Phaya Thai",
+      "lat": 13.78247,
+      "lon": 100.54457,
+      "median_price": 1300.0,
+      "mean_price": 1781.1,
+      "listing_count": 471,
+      "te_value": 1779.3996
+    },
+    {
+      "name": "Phra Khanong",
+      "lat": 13.69318,
+      "lon": 100.60594,
+      "median_price": 950.0,
+      "mean_price": 1394.2,
+      "listing_count": 566,
+      "te_value": 1406.0031
+    },
+    {
+      "name": "Phra Nakhon",
+      "lat": 13.75898,
+      "lon": 100.49934,
+      "median_price": 1032.0,
+      "mean_price": 1535.5,
+      "listing_count": 622,
+      "te_value": 1541.8434
+    },
+    {
+      "name": "Pom Prap Sattru Phai",
+      "lat": 13.74679,
+      "lon": 100.51017,
+      "median_price": 1290.0,
+      "mean_price": 1714.3,
+      "listing_count": 158,
+      "te_value": 1717.0021
+    },
+    {
+      "name": "Pra Wet",
+      "lat": 13.69101,
+      "lon": 100.66351,
+      "median_price": 1000.0,
+      "mean_price": 1516.5,
+      "listing_count": 253,
+      "te_value": 1532.7938
+    },
+    {
+      "name": "Rat Burana",
+      "lat": 13.68242,
+      "lon": 100.50061,
+      "median_price": 995.0,
+      "mean_price": 1568.2,
+      "listing_count": 62,
+      "te_value": 1609.8326
+    },
+    {
+      "name": "Ratchathewi",
+      "lat": 13.75215,
+      "lon": 100.54004,
+      "median_price": 1400.0,
+      "mean_price": 1720.8,
+      "listing_count": 1134,
+      "te_value": 1721.0954
+    },
+    {
+      "name": "Sai Mai",
+      "lat": 13.91659,
+      "lon": 100.64042,
+      "median_price": 899.0,
+      "mean_price": 1614.5,
+      "listing_count": 55,
+      "te_value": 1647.6045
+    },
+    {
+      "name": "Samphanthawong",
+      "lat": 13.73733,
+      "lon": 100.51186,
+      "median_price": 1800.0,
+      "mean_price": 2413.2,
+      "listing_count": 137,
+      "te_value": 2327.2746
+    },
+    {
+      "name": "Saphan Sung",
+      "lat": 13.77155,
+      "lon": 100.68071,
+      "median_price": 975.0,
+      "mean_price": 2387.3,
+      "listing_count": 44,
+      "te_value": 2184.6384
+    },
+    {
+      "name": "Sathon",
+      "lat": 13.71688,
+      "lon": 100.52937,
+      "median_price": 1093.0,
+      "mean_price": 1604.9,
+      "listing_count": 697,
+      "te_value": 1608.61
+    },
+    {
+      "name": "Suanluang",
+      "lat": 13.73003,
+      "lon": 100.62178,
+      "median_price": 1000.0,
+      "mean_price": 1588.6,
+      "listing_count": 365,
+      "te_value": 1596.4283
+    },
+    {
+      "name": "Taling Chan",
+      "lat": 13.7788,
+      "lon": 100.43912,
+      "median_price": 1900.0,
+      "mean_price": 2432.7,
+      "listing_count": 49,
+      "te_value": 2231.5295
+    },
+    {
+      "name": "Thawi Watthana",
+      "lat": 13.79141,
+      "lon": 100.33086,
+      "median_price": 800.0,
+      "mean_price": 1516.3,
+      "listing_count": 35,
+      "te_value": 1597.1968
+    },
+    {
+      "name": "Thon buri",
+      "lat": 13.71718,
+      "lon": 100.48279,
+      "median_price": 1000.0,
+      "mean_price": 1319.7,
+      "listing_count": 212,
+      "te_value": 1355.8356
+    },
+    {
+      "name": "Thung khru",
+      "lat": 13.64826,
+      "lon": 100.50616,
+      "median_price": 755.0,
+      "mean_price": 1594.6,
+      "listing_count": 36,
+      "te_value": 1646.0562
+    },
+    {
+      "name": "Vadhana",
+      "lat": 13.73696,
+      "lon": 100.57917,
+      "median_price": 1500.0,
+      "mean_price": 2177.8,
+      "listing_count": 2083,
+      "te_value": 2173.6328
+    },
+    {
+      "name": "Wang Thong Lang",
+      "lat": 13.77668,
+      "lon": 100.60955,
+      "median_price": 1079.5,
+      "mean_price": 1507.3,
+      "listing_count": 126,
+      "te_value": 1539.0216
+    },
+    {
+      "name": "Yan na wa",
+      "lat": 13.69875,
+      "lon": 100.53842,
+      "median_price": 1390.0,
+      "mean_price": 2145.5,
+      "listing_count": 215,
+      "te_value": 2110.9221
+    }
+  ],
+  "model_sizes_mb": {
+    "valuation_mb": 0.83,
+    "valuation_p10_mb": 0.34,
+    "valuation_p90_mb": 0.34,
+    "forecast_mb": 1.11
+  },
+  "benchmarks": [
+    {
+      "model": "LightGBM Forecast — Raw THB Target (Leakage-Free)",
+      "mode": "Forecast",
+      "eval_split": "Chronological (Jul 25–31)",
+      "rmse": 55.99,
+      "mae": 8.87,
+      "r2": 0.9989,
+      "notes": "Directly optimizes Baht RMSE with rolling-origin features"
+    },
+    {
+      "model": "LightGBM Forecast — log1p Target (Leakage-Free)",
+      "mode": "Forecast",
+      "eval_split": "Chronological (Jul 25–31)",
+      "rmse": 61.23,
+      "mae": 9.6,
+      "r2": 0.9987,
+      "notes": "Rolling-origin past-only features, no day_of_month leakage"
+    },
+    {
+      "model": "Ridge Regression (Leakage-Free, Raw THB)",
+      "mode": "Forecast",
+      "eval_split": "Chronological (Jul 25–31)",
+      "rmse": 62.5,
+      "mae": 10.75,
+      "r2": 0.9986,
+      "notes": "Fixed scale mismatch (linear THB target matching THB lag features)"
+    },
+    {
+      "model": "Baseline 3: Naive Last Price (Jul 24)",
+      "mode": "Forecast",
+      "eval_split": "Chronological (Jul 25–31)",
+      "rmse": 123.76,
+      "mae": 11.1,
+      "r2": 0.9946,
+      "notes": "Carries forward each listing's last observed price (0 error on static listings)"
+    },
+    {
+      "model": "Baseline 2: Listing Median (Jul 1–24)",
+      "mode": "Forecast",
+      "eval_split": "Chronological (Jul 25–31)",
+      "rmse": 130.35,
+      "mae": 14.25,
+      "r2": 0.994,
+      "notes": "Per-listing historical median price from Jul 1–24"
+    },
+    {
+      "model": "LightGBM Forecast — Dynamic Listings Only (13.5%)",
+      "mode": "Forecast (Dynamic)",
+      "eval_split": "Chronological (Dynamic Subset)",
+      "rmse": 150.4,
+      "mae": 40.18,
+      "r2": 0.991,
+      "notes": "Subset with >1 unique price (15,955 rows); excludes 86.5% static listings"
+    },
+    {
+      "model": "LightGBM — Cold-Start Valuation (Unseen Listings)",
+      "mode": "Cold-Start",
+      "eval_split": "GroupSplit (20% Unseen IDs)",
+      "rmse": 1191.31,
+      "mae": 601.07,
+      "r2": 0.4936,
+      "notes": "True cold-start (0% ID overlap), Duan smearing=1.0664, CQR 80% cov=80.0%"
+    },
+    {
+      "model": "Baseline 1: Global Mean",
+      "mode": "Baseline",
+      "eval_split": "Chronological (Jul 25–31)",
+      "rmse": 1684.54,
+      "mae": 1059.09,
+      "r2": -0.0,
+      "notes": "Constant mean (1736 THB) across all listings"
+    }
+  ],
+  "feature_importance_valuation": [
+    {
+      "feature": "accommodates",
+      "importance_pct": 14.32
+    },
+    {
+      "feature": "property_type_grouped_te",
+      "importance_pct": 9.25
+    },
+    {
+      "feature": "neighbourhood_cleansed_te",
+      "importance_pct": 8.27
+    },
+    {
+      "feature": "bathrooms",
+      "importance_pct": 7.98
+    },
+    {
+      "feature": "longitude",
+      "importance_pct": 6.21
+    },
+    {
+      "feature": "latitude",
+      "importance_pct": 5.98
+    },
+    {
+      "feature": "years_as_host",
+      "importance_pct": 5.48
+    },
+    {
+      "feature": "minimum_nights",
+      "importance_pct": 4.97
+    },
+    {
+      "feature": "is_shared_bath",
+      "importance_pct": 4.48
+    },
+    {
+      "feature": "room_type_Shared room",
+      "importance_pct": 4.04
+    },
+    {
+      "feature": "has_pool",
+      "importance_pct": 3.77
+    },
+    {
+      "feature": "beds",
+      "importance_pct": 3.67
+    }
+  ],
+  "feature_importance_forecast": [
+    {
+      "feature": "hist_dow_price",
+      "importance_pct": 72.38
+    },
+    {
+      "feature": "hist_last_price",
+      "importance_pct": 17.75
+    },
+    {
+      "feature": "hist_last_7d_mean",
+      "importance_pct": 6.46
+    },
+    {
+      "feature": "hist_mean_price",
+      "importance_pct": 2.7
+    },
+    {
+      "feature": "hist_min_price",
+      "importance_pct": 0.31
+    },
+    {
+      "feature": "hist_max_price",
+      "importance_pct": 0.16
+    },
+    {
+      "feature": "hist_weekday_mean",
+      "importance_pct": 0.07
+    },
+    {
+      "feature": "hist_weekend_mean",
+      "importance_pct": 0.04
+    },
+    {
+      "feature": "hist_median_price",
+      "importance_pct": 0.03
+    },
+    {
+      "feature": "hist_trend_ratio",
+      "importance_pct": 0.02
+    },
+    {
+      "feature": "hist_weekend_ratio",
+      "importance_pct": 0.01
+    },
+    {
+      "feature": "hist_last_7d_median",
+      "importance_pct": 0.01
+    }
+  ],
+  "eda": {
+    "total_calendar_rows": 523114,
+    "unique_listings": 16883,
+    "pct_constant_price": 86.5,
+    "median_price": 1200.0,
+    "mean_price": 1735.9,
+    "min_price": 300.0,
+    "max_price": 14900.0
+  }
+}
