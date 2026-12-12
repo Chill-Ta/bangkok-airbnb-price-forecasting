@@ -120,3 +120,35 @@ cd ml
 .\.venv\Scripts\Activate.ps1
 python train.py
 ```
+
+---
+
+## Deployment
+
+### 1. Backend (FastAPI — `ml/`)
+- **Root Directory:** `ml`
+- **Build Command:**
+  ```bash
+  pip install -r requirements.txt
+  ```
+- **Start Command:**
+  ```bash
+  uvicorn api:app --host 0.0.0.0 --port $PORT
+  ```
+- **Optional Environment Variable:**
+  ```env
+  ALLOWED_ORIGINS=https://your-frontend-domain.com
+  ```
+
+### 2. Frontend (Next.js — `web/`)
+- **Root Directory:** `web`
+- **Environment Variable** *(must be set before building)*:
+  ```env
+  NEXT_PUBLIC_API_URL=https://your-backend-domain.com
+  ```
+- **Build & Start Commands:**
+  ```bash
+  npm install
+  npm run build
+  npm run start
+  ```
