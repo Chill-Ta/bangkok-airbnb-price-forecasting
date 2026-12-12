@@ -202,7 +202,7 @@ export default function HomePage() {
             <span>Zero-leakage GroupSplit + Rolling-Origin ML Pipeline</span>
           </div>
           <div>
-            Next.js 15 (Vercel) • FastAPI • LightGBM
+            Next.js 16 • FastAPI • LightGBM
           </div>
         </div>
       </footer>

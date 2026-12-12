@@ -1,17 +1,17 @@
 # Bangkok Airbnb Dynamic Pricing Engine
 
-A full-stack machine learning web application that predicts nightly Airbnb prices in Bangkok (THB) using **LightGBM** served via a **FastAPI** backend and a **Next.js 15** frontend.
+A full-stack machine learning web application that predicts nightly Airbnb prices in Bangkok (THB) using **LightGBM** served via a **FastAPI** backend and a **Next.js 16** frontend.
 
 ## Architecture
 
 ```text
-Next.js 15 Frontend           ──REST / Multipart──▶  FastAPI Backend (ml/api.py)
+Next.js 16 Frontend           ──REST / Multipart──▶  FastAPI Backend (ml/api.py)
   • Single-Listing Estimator                           • 4 LightGBM models (joblib, 1.24 MB total)
   • Batch CSV Upload & Auto-Router                     • Dual-Model Auto-Routing (Forecast / Cold-Start)
   • Benchmarks & Insights Dashboard                    • CQR P10–P90 Intervals & Counterfactual Attribution
 ```
 
-- **Frontend (`web/`):** Next.js 15, React 19, TypeScript, Tailwind CSS, Recharts
+- **Frontend (`web/`):** Next.js 16, React 19, TypeScript, Tailwind CSS, Recharts
 - **Backend (`ml/api.py`):** FastAPI, Uvicorn, LightGBM, joblib, pandas, scikit-learn
 - **Dataset (`dataset/`):** `carlendar_train.csv` (523,114 calendar rows, Jul 1–31, 2022) + `listings.csv` (17,073 Bangkok listings across 50 districts)
 
@@ -80,7 +80,7 @@ bangkok-airbnb-pricing/
 │   ├── requirements.txt
 │   └── artifacts/              # 4 LightGBM .joblib models, metadata.json & sample CSVs
 └── web/
-    ├── app/                    # Next.js 15 App Router pages & layout
+    ├── app/                    # Next.js 16 App Router pages & layout
     ├── components/
     │   ├── SingleEstimatorTab.tsx # Interactive estimator, CQR gauge & price drivers
     │   ├── BatchCsvTab.tsx        # CSV upload, routing summary, histogram & export
