@@ -1,11 +1,11 @@
-# Bangkok Airbnb Dynamic Pricing Engine (Next.js + FastAPI + LightGBM ONNX)
+# Bangkok Airbnb Dynamic Pricing Engine (Next.js + FastAPI + LightGBM)
 
-A production-ready machine learning web application that predicts nightly Airbnb prices in Bangkok (THB) using **4 LightGBM models exported to ONNX (2.62 MB total)** served by a **FastAPI** backend and a **Next.js 15** frontend ready for **Vercel**.
+A production-ready machine learning web application that predicts nightly Airbnb prices in Bangkok (THB) using **4 LightGBM models (joblib)** served by a **FastAPI** backend and a **Next.js 15** frontend ready for **Vercel**.
 
 ## Architecture
 
 - **Frontend (`web/`):** Next.js 15 + React 19 + Tailwind CSS + Recharts — deployable directly to **Vercel** (set `NEXT_PUBLIC_API_URL` to your FastAPI URL).
-- **Backend (`ml/api.py`):** FastAPI + ONNX Runtime (`CPUExecutionProvider`) — fast REST API with `/health`, `/metadata`, `/predict/single`, `/predict/batch`, `/samples/{name}`, and auto-generated Swagger docs at `/docs`.
+- **Backend (`ml/api.py`):** FastAPI + LightGBM — fast REST API with `/health`, `/metadata`, `/predict/single`, `/predict/batch`, `/samples/{name}`, and auto-generated Swagger docs at `/docs`.
 - **ML Pipeline (`ml/train.py`, `ml/preprocessing.py`):**
   - **Rolling-Origin Forecast:** Past-only windows (`Jul 1–10 → 11–17`, `Jul 1–17 → 18–24`, `Jul 1–24 → 25–31`) with no `day_of_month` leakage.
   - **True Cold-Start GroupSplit:** Evaluated on 20% unseen listing IDs (0% overlap) with listing-level Bayesian target encoding (`m=20`), Duan's smearing estimator, and Conformalized Quantile Regression (CQR) calibrated to 80.0% unseen coverage.
@@ -27,12 +27,13 @@ A production-ready machine learning web application that predicts nightly Airbnb
 
 ```text
 bangkok-airbnb-pricing/
+├── dataset/                    # Raw training datasets (carlendar_train.csv, listings.csv)
 ├── ml/                         # FastAPI Backend & ML Training Pipeline
 │   ├── api.py                  # FastAPI server (/health, /metadata, /predict/single, /predict/batch)
 │   ├── preprocessing.py        # Leakage-free feature engineering
-│   ├── train.py                # Reproducible training, CQR calibration & ONNX export
+│   ├── train.py                # Reproducible training, CQR calibration & joblib export
 │   ├── requirements.txt
-│   └── artifacts/              # Exported .onnx models, metadata.json & sample CSVs
+│   └── artifacts/              # Saved .joblib models, metadata.json & sample CSVs
 └── web/                        # Next.js 15 Frontend (Vercel)
     ├── app/
     ├── components/
@@ -63,7 +64,7 @@ npm run dev
 ```
 Open `http://localhost:3000` (reads `NEXT_PUBLIC_API_URL=http://localhost:8000` from `web/.env.local`).
 
-### 3. Retrain & Re-export ONNX Models (Optional)
+### 3. Retrain & Save Models (Optional)
 ```powershell
 cd ml
 .\.venv\Scripts\Activate.ps1

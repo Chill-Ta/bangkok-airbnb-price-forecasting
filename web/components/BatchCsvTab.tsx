@@ -248,7 +248,7 @@ export default function BatchCsvTab() {
             <div className="flex flex-col items-center gap-3">
               <Loader2 className="h-8 w-8 animate-spin text-rose-600" />
               <div className="text-sm font-semibold text-slate-700">
-                Running FastAPI ONNX Inference on {fileName}...
+                Running FastAPI LightGBM Prediction on {fileName}...
               </div>
               <div className="h-2 w-64 overflow-hidden rounded-full bg-slate-200">
                 <div

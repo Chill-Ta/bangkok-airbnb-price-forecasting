@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Bangkok Airbnb Pricing Engine — Next.js + FastAPI ML",
   description:
-    "Dual-model LightGBM pricing engine (Cold-Start Valuation with CQR P10–P90 + Rolling-Origin Forecast) powered by FastAPI + ONNX Runtime and Next.js on Vercel.",
+    "Dual-model LightGBM pricing engine (Cold-Start Valuation with CQR P10–P90 + Rolling-Origin Forecast) powered by FastAPI and Next.js on Vercel.",
 };
 
 export default function RootLayout({

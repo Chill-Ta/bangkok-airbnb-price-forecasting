@@ -700,10 +700,10 @@
     }
   ],
   "model_sizes_mb": {
-    "valuation_mb": 0.83,
-    "valuation_p10_mb": 0.34,
-    "valuation_p90_mb": 0.34,
-    "forecast_mb": 1.11
+    "valuation_mb": 0.4,
+    "valuation_p10_mb": 0.17,
+    "valuation_p90_mb": 0.17,
+    "forecast_mb": 0.5
   },
   "benchmarks": [
     {

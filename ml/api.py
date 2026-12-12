@@ -1,7 +1,7 @@
 """
 FastAPI Backend for Bangkok Airbnb Dynamic Pricing Engine.
 
-Serves the 4 exported LightGBM ONNX models (Cold-Start Valuation + P10/P90 CQR
+Serves the 4 trained LightGBM models (Cold-Start Valuation + P10/P90 CQR
 + Rolling-Origin Forecast) via REST API for the Next.js frontend on Vercel.
 
 Run locally:
@@ -19,8 +19,9 @@ from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+import joblib
+import lightgbm as lgb
 import numpy as np
-import onnxruntime as ort
 import pandas as pd
 from pydantic import BaseModel, Field
 
@@ -72,14 +73,14 @@ class SingleListingInput(BaseModel):
     date: str = "2022-08-12"
 
 
-# ── ONNX Model Store ──────────────────────────────────────────────────────────
+# ── LightGBM Model Store ──────────────────────────────────────────────────────
 
 class ModelStore:
     meta: Dict[str, Any]
-    val_session: ort.InferenceSession
-    val_p10_session: ort.InferenceSession
-    val_p90_session: ort.InferenceSession
-    fc_session: ort.InferenceSession
+    val_model: lgb.LGBMRegressor
+    val_p10_model: lgb.LGBMRegressor
+    val_p90_model: lgb.LGBMRegressor
+    fc_model: lgb.LGBMRegressor
 
     def load(self) -> None:
         meta_path = ARTIFACTS_DIR / "metadata.json"
@@ -90,19 +91,10 @@ class ModelStore:
         with open(meta_path, "r", encoding="utf-8") as f:
             self.meta = json.load(f)
 
-        providers = ["CPUExecutionProvider"]
-        self.val_session = ort.InferenceSession(
-            str(ARTIFACTS_DIR / "model_valuation.onnx"), providers=providers
-        )
-        self.val_p10_session = ort.InferenceSession(
-            str(ARTIFACTS_DIR / "model_valuation_p10.onnx"), providers=providers
-        )
-        self.val_p90_session = ort.InferenceSession(
-            str(ARTIFACTS_DIR / "model_valuation_p90.onnx"), providers=providers
-        )
-        self.fc_session = ort.InferenceSession(
-            str(ARTIFACTS_DIR / "model_forecast.onnx"), providers=providers
-        )
+        self.val_model = joblib.load(ARTIFACTS_DIR / "model_valuation.joblib")
+        self.val_p10_model = joblib.load(ARTIFACTS_DIR / "model_valuation_p10.joblib")
+        self.val_p90_model = joblib.load(ARTIFACTS_DIR / "model_valuation_p90.joblib")
+        self.fc_model = joblib.load(ARTIFACTS_DIR / "model_forecast.joblib")
 
 
 store = ModelStore()
@@ -116,7 +108,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="Bangkok Airbnb Pricing API",
-    description="FastAPI + ONNX Runtime backend for Dual-Model LightGBM Pricing (Cold-Start CQR + Rolling-Origin Forecast)",
+    description="FastAPI + LightGBM backend for Dual-Model Pricing (Cold-Start CQR + Rolling-Origin Forecast)",
     version="2.0.0",
     lifespan=lifespan,
 )
@@ -136,11 +128,10 @@ app.add_middleware(
 
 # ── Inference Helpers ─────────────────────────────────────────────────────────
 
-def _run_ort(session: ort.InferenceSession, X: np.ndarray) -> np.ndarray:
+def _run_lgb(model: lgb.LGBMRegressor, X: np.ndarray) -> np.ndarray:
     if len(X) == 0:
-        return np.array([], dtype=np.float32)
-    input_name = session.get_inputs()[0].name
-    out = session.run(None, {input_name: np.ascontiguousarray(X, dtype=np.float32)})[0]
+        return np.array([], dtype=np.float64)
+    out = model.predict(np.ascontiguousarray(X, dtype=np.float32))
     return np.asarray(out, dtype=np.float64).reshape(-1)
 
 
@@ -269,7 +260,7 @@ def health() -> Dict[str, Any]:
     return {
         "status": "ok",
         "version": store.meta.get("version", "2.0.0"),
-        "engine": "FastAPI + ONNX Runtime",
+        "engine": "FastAPI + LightGBM",
         "models_loaded": True,
     }
 
@@ -374,9 +365,9 @@ def predict_single(inp: SingleListingInput) -> Dict[str, Any]:
     ]
 
     X_batch = np.vstack([v[1] for v in variants])
-    point_raw = _run_ort(store.val_session, X_batch)
-    p10_raw = _run_ort(store.val_p10_session, base_vec.reshape(1, -1))
-    p90_raw = _run_ort(store.val_p90_session, base_vec.reshape(1, -1))
+    point_raw = _run_lgb(store.val_model, X_batch)
+    p10_raw = _run_lgb(store.val_p10_model, base_vec.reshape(1, -1))
+    p90_raw = _run_lgb(store.val_p90_model, base_vec.reshape(1, -1))
 
     cqr_q = float(meta.get("valuation_cqr_q", 0.0))
     point_prices = _invert_valuation_point(point_raw, meta)
@@ -659,9 +650,9 @@ async def predict_batch(file: UploadFile = File(...)) -> Dict[str, Any]:
     # Cold-Start inference
     if len(cold_idx) > 0:
         X_cold = X_val_all[cold_idx]
-        p_raw = _run_ort(store.val_session, X_cold)
-        p10_raw = _run_ort(store.val_p10_session, X_cold)
-        p90_raw = _run_ort(store.val_p90_session, X_cold)
+        p_raw = _run_lgb(store.val_model, X_cold)
+        p10_raw = _run_lgb(store.val_p10_model, X_cold)
+        p90_raw = _run_lgb(store.val_p90_model, X_cold)
 
         preds = _invert_valuation_point(p_raw, meta)
         lows = np.minimum(_invert_valuation_quantile(p10_raw, -cqr_q, meta), preds)
@@ -723,7 +714,7 @@ async def predict_batch(file: UploadFile = File(...)) -> Dict[str, Any]:
         df_fc["hist_dow_price"] = hist_num("hist_dow_price", "july_dow_price").iloc[fc_idx].fillna(fmed)
 
         X_fc = df_fc[meta["forecast_features"]].to_numpy(dtype=np.float32)
-        fc_raw = _run_ort(store.fc_session, X_fc)
+        fc_raw = _run_lgb(store.fc_model, X_fc)
         fc_preds = _invert_forecast(fc_raw, meta)
 
         fn_uniq_arr = fn_uniq.to_numpy()

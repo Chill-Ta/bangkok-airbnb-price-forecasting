@@ -90,7 +90,7 @@ export default function ModelInsightsTab({ meta }: Props) {
 
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">ONNX Footprint</span>
+            <span className="text-xs font-medium text-slate-500">Model Footprint</span>
             <Cpu className="h-4 w-4 text-rose-500" />
           </div>
           <div className="mt-1.5 font-mono text-2xl font-bold text-rose-600">
@@ -330,7 +330,7 @@ export default function ModelInsightsTab({ meta }: Props) {
             "Transparent Dynamic-Only Forecast benchmark (฿150.40 vs ฿336.74 Naive Last-Price)",
             "Listing-level Bayesian target encoding (m=20) preventing small-district overfitting",
             "Duan's smearing estimator correcting Jensen's inequality bias on log1p targets",
-            "Verified ONNX-vs-LightGBM numerical parity (< 0.002 max difference)",
+            "Native LightGBM models serialized with joblib and served via FastAPI",
           ].map((item) => (
             <div key={item} className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />

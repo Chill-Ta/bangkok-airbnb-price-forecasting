@@ -1,22 +1,18 @@
 """
-End-to-end leakage-free training, evaluation, and ONNX export pipeline
-for the Bangkok Airbnb Dynamic Pricing web app (Vercel + ONNX Runtime Web).
+End-to-end leakage-free training, evaluation, and model export pipeline
+for the Bangkok Airbnb Dynamic Pricing web app (Next.js + FastAPI + LightGBM).
 
 Usage:
     python train.py
 """
 
 import json
-import os
-import shutil
 from pathlib import Path
 
 import gdown
+import joblib
 import lightgbm as lgb
 import numpy as np
-import onnxruntime as ort
-from onnxmltools.convert import convert_lightgbm
-from onnxmltools.convert.common.data_types import FloatTensorType
 import pandas as pd
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -40,7 +36,6 @@ from preprocessing import (
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR.parent / "dataset"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
-WEB_PUBLIC_DIR = BASE_DIR.parent / "web" / "public" / "models"
 
 GDRIVE_FILES = {
     "carlendar_train.csv": "1n1vzqx69OlgicMNb27z2IvfNox2UIHQt",
@@ -72,34 +67,16 @@ def safe_r2(y_true, y_pred) -> float:
     return 0.0 if abs(val) < 1e-9 else round(val, 4)
 
 
-def export_lgb_to_onnx(
+def save_lgb_model(
     model: lgb.LGBMRegressor,
-    n_features: int,
     out_path: Path,
-    X_sample: np.ndarray,
     name: str,
 ) -> float:
-    """Convert trained LightGBM regressor to ONNX and verify numerical parity."""
-    initial_type = [("float_input", FloatTensorType([None, n_features]))]
-    onnx_model = convert_lightgbm(
-        model,
-        initial_types=initial_type,
-        target_opset=15,
-    )
+    """Save trained LightGBM regressor with joblib compression."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "wb") as f:
-        f.write(onnx_model.SerializeToString())
-
-    # Verify parity with onnxruntime
-    sess = ort.InferenceSession(str(out_path), providers=["CPUExecutionProvider"])
-    input_name = sess.get_inputs()[0].name
-    X32 = X_sample.astype(np.float32)
-    ort_pred = sess.run(None, {input_name: X32})[0].reshape(-1)
-    lgb_pred = model.predict(X32).reshape(-1)
-    max_diff = float(np.max(np.abs(ort_pred - lgb_pred)))
+    joblib.dump(model, out_path, compress=3)
     size_mb = out_path.stat().st_size / (1024 * 1024)
-    print(f"  Exported {name}: {out_path.name} ({size_mb:.2f} MB) | max ONNX-vs-LGB diff = {max_diff:.6f}")
-    assert max_diff < 1e-2, f"ONNX parity check failed for {name}: diff={max_diff}"
+    print(f"  Saved {name}: {out_path.name} ({size_mb:.2f} MB)")
     return size_mb
 
 
@@ -456,26 +433,23 @@ def main() -> None:
     y_fc_target = np.log1p(y_fc_full) if best_fc_transform == "log1p" else y_fc_full
     final_fc_model.fit(X_fc_full, y_fc_target)
 
-    # ── 6. Export ONNX Models & Verify Parity ────────────────────────────
-    print("\n=== 5. Exporting ONNX Models & Verifying Parity ===")
-    sample_val_X = X_full_val[:256]
-    sample_fc_X = X_fc_full[:256]
-
+    # ── 6. Save LightGBM Models (.joblib) ────────────────────────────────
+    print("\n=== 5. Saving LightGBM Models (joblib) ===")
     sizes = {}
     sizes["valuation_mb"] = round(
-        export_lgb_to_onnx(final_val_model, len(VALUATION_FEATURES), ARTIFACTS_DIR / "model_valuation.onnx", sample_val_X, "Valuation"),
+        save_lgb_model(final_val_model, ARTIFACTS_DIR / "model_valuation.joblib", "Valuation"),
         2,
     )
     sizes["valuation_p10_mb"] = round(
-        export_lgb_to_onnx(final_val_p10, len(VALUATION_FEATURES), ARTIFACTS_DIR / "model_valuation_p10.onnx", sample_val_X, "Valuation P10"),
+        save_lgb_model(final_val_p10, ARTIFACTS_DIR / "model_valuation_p10.joblib", "Valuation P10"),
         2,
     )
     sizes["valuation_p90_mb"] = round(
-        export_lgb_to_onnx(final_val_p90, len(VALUATION_FEATURES), ARTIFACTS_DIR / "model_valuation_p90.onnx", sample_val_X, "Valuation P90"),
+        save_lgb_model(final_val_p90, ARTIFACTS_DIR / "model_valuation_p90.joblib", "Valuation P90"),
         2,
     )
     sizes["forecast_mb"] = round(
-        export_lgb_to_onnx(final_fc_model, len(FORECAST_FEATURES), ARTIFACTS_DIR / "model_forecast.onnx", sample_fc_X, "Forecast"),
+        save_lgb_model(final_fc_model, ARTIFACTS_DIR / "model_forecast.joblib", "Forecast"),
         2,
     )
 
@@ -605,20 +579,7 @@ def main() -> None:
     sample_fc.loc[sample_fc.index[-5:], hist_export_cols_with_dow] = np.nan
     sample_fc.to_csv(ARTIFACTS_DIR / "sample_mixed_forecast.csv", index=False)
 
-    # Copy artifacts to web/public/models so Next.js can serve them directly on Vercel
-    WEB_PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
-    for fname in [
-        "model_valuation.onnx",
-        "model_valuation_p10.onnx",
-        "model_valuation_p90.onnx",
-        "model_forecast.onnx",
-        "metadata.json",
-        "sample_coldstart.csv",
-        "sample_mixed_forecast.csv",
-    ]:
-        shutil.copy2(ARTIFACTS_DIR / fname, WEB_PUBLIC_DIR / fname)
-
-    print(f"\nCopied all ONNX models, metadata.json, and sample CSVs to {WEB_PUBLIC_DIR}")
+    print(f"\nSaved all LightGBM models, metadata.json, and sample CSVs to {ARTIFACTS_DIR}")
     print("\n=== DONE! ===")
 
 
