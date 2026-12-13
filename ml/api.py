@@ -107,7 +107,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Bangkok Airbnb Pricing API",
+    title="Bangkok Airbnb Price Forecasting & Valuation Engine API",
     description="FastAPI + LightGBM backend for Dual-Model Pricing (Cold-Start CQR + Rolling-Origin Forecast)",
     version="2.0.0",
     lifespan=lifespan,

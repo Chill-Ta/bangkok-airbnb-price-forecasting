@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bangkok Airbnb Pricing Engine — Next.js + FastAPI ML",
+  title: "Bangkok Airbnb Price Forecasting & Valuation Engine",
   description:
     "Dual-model LightGBM pricing engine (Cold-Start Valuation with CQR P10–P90 + Rolling-Origin Forecast) powered by FastAPI and Next.js.",
 };

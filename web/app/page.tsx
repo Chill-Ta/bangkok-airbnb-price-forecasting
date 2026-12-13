@@ -64,7 +64,7 @@ export default function HomePage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-                    Bangkok Airbnb Pricing Engine
+                    Bangkok Airbnb Price Forecasting &amp; Valuation Engine
                   </h1>
                   <span className="hidden rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 sm:inline-block">
                     v{meta?.version ?? "2.0"}
