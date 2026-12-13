@@ -1,4 +1,4 @@
-# Bangkok Airbnb Dynamic Pricing Engine
+# Bangkok Airbnb Price Forecasting & Valuation Engine
 
 A full-stack machine learning web application that predicts nightly Airbnb prices in Bangkok (THB) using **LightGBM** served via a **FastAPI** backend and a **Next.js 16** frontend.
 
