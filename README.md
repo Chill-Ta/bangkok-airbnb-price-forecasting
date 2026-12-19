@@ -50,43 +50,63 @@ The backend loads **4 LightGBM models** saved with `joblib`:
 ### 2. Listing-Level Bayesian Target Encoding
 Converts district (`neighbourhood_cleansed`) and property type (`property_type`) into smoothed average prices using **unique listing counts** ($n_c$) instead of daily calendar rows, preventing districts with very few listings from overfitting:
 
-$$\text{TE}(c) = \frac{n_c \cdot \bar{y}_c + m \cdot \bar{y}_{\text{global}}}{n_c + m}$$
+$$
+\text{TE}(c) = \frac{n_c \cdot \bar{y}_c + m \cdot \bar{y}_{\text{global}}}{n_c + m}
+$$
 
 where $\bar{y}_c$ is the average listing price in category $c$, $\bar{y}_{\text{global}} = 1,738.74\text{ THB}$ is the Bangkok-wide average, and $m = 20$ is the smoothing weight.
 
 ### 3. Historical Price Features (Forecast Model)
 From each listing's past prices, we compute 16 summary features including last price, 7-day mean/median, same day-of-week median, plus volatility and trend ratios:
 
-$$\text{Price Range}_i = P_{\max,i} - P_{\min,i}, \qquad \text{CV}_i = \frac{\sigma_i}{\mu_i}$$
+$$
+\text{Price Range}_i = P_{\max,i} - P_{\min,i}, \qquad \text{CV}_i = \frac{\sigma_i}{\mu_i}
+$$
 
-$$\text{Trend Ratio}_i = \operatorname{clip}\!\left(\frac{\bar{P}_{\text{last 7d},i}}{\bar{P}_{\text{first 7d},i}},\; 0.5,\; 2.0\right), \qquad \text{Weekend Ratio}_i = \operatorname{clip}\!\left(\frac{\bar{P}_{\text{weekend},i}}{\bar{P}_{\text{weekday},i}},\; 0.5,\; 2.0\right)$$
+$$
+\text{Trend Ratio}_i = \text{clip}\left(\frac{\bar{P}_{\text{last 7d},i}}{\bar{P}_{\text{first 7d},i}}, 0.5, 2.0\right), \qquad \text{Weekend Ratio}_i = \text{clip}\left(\frac{\bar{P}_{\text{weekend},i}}{\bar{P}_{\text{weekday},i}}, 0.5, 2.0\right)
+$$
 
 ### 4. Converting Log Predictions Back to THB (Duan's Smearing)
 Because the Cold-Start model predicts $z = \ln(1 + y)$, simply taking $e^{\hat{z}} - 1$ slightly underestimates the average price (Jensen's inequality). We correct this with **Duan's smearing factor** ($S = 1.0664$), computed from training residuals:
 
-$$S = \frac{1}{N_{\text{train}}}\sum_{i=1}^{N_{\text{train}}} \exp\!\big(\ln(1 + y_i) - \hat{z}_i\big)$$
+$$
+S = \frac{1}{N_{\text{train}}}\sum_{i=1}^{N_{\text{train}}} \exp\big(\ln(1 + y_i) - \hat{z}_i\big)
+$$
 
-$$\hat{y}_{\text{cold}} = \operatorname{clip}\!\Big(\big(\exp(\hat{z}) - 1\big) \cdot S,\; 100,\; 20000\Big)$$
+$$
+\hat{y}_{\text{cold}} = \text{clip}\Big(\big(\exp(\hat{z}) - 1\big) \cdot S, 100, 20000\Big)
+$$
 
 ### 5. Calibrated 80% Price Range (Conformalized Quantile Regression)
 Raw P10–P90 quantile predictions covered only 76.2% of unseen listings. Using **Conformalized Quantile Regression (CQR)** on the unseen validation set, we compute the error score for each listing:
 
-$$E_i = \max\!\big(\hat{q}_{0.10}(x_i) - z_i,\; z_i - \hat{q}_{0.90}(x_i)\big)$$
+$$
+E_i = \max\big(\hat{q}_{0.10}(x_i) - z_i, z_i - \hat{q}_{0.90}(x_i)\big)
+$$
 
 Taking the 80th percentile of $E_i$ gives the calibration margin $q_{\text{CQR}} = 0.03642$, bringing true coverage to **80.0%**:
 
-$$\hat{y}_{\text{low}} = \min\!\Big(\operatorname{clip}\!\big(\exp(\hat{q}_{0.10} - q_{\text{CQR}}) - 1,\; 100,\; 20000\big),\; \hat{y}_{\text{cold}}\Big)$$
+$$
+\hat{y}_{\text{low}} = \min\Big(\text{clip}\big(\exp(\hat{q}_{0.10} - q_{\text{CQR}}) - 1, 100, 20000\big), \hat{y}_{\text{cold}}\Big)
+$$
 
-$$\hat{y}_{\text{high}} = \max\!\Big(\operatorname{clip}\!\big(\exp(\hat{q}_{0.90} + q_{\text{CQR}}) - 1,\; 100,\; 20000\big),\; \hat{y}_{\text{cold}}\Big)$$
+$$
+\hat{y}_{\text{high}} = \max\Big(\text{clip}\big(\exp(\hat{q}_{0.90} + q_{\text{CQR}}) - 1, 100, 20000\big), \hat{y}_{\text{cold}}\Big)
+$$
 
 ### 6. Price Drivers (Counterfactual Attribution)
 To explain how each attribute group $g$ (e.g., District, Capacity, Amenities) affects the price, we compare the predicted price against a baseline 2-guest weekday condo in Huai Khwang:
 
-$$\Delta_g = \hat{y}(x) - \hat{y}\!\big(x_{-g} \cup x^{\text{ref}}_{g}\big)$$
+$$
+\Delta_g = \hat{y}(x) - \hat{y}\big(x_{-g} \cup x^{\text{ref}}_{g}\big)
+$$
 
 ### 7. Evaluation Metrics
 
-$$\text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}, \qquad \text{MAE} = \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i|, \qquad R^2 = 1 - \frac{\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{N}(y_i - \bar{y})^2}$$
+$$
+\text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}, \qquad \text{MAE} = \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i|, \qquad R^2 = 1 - \frac{\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{N}(y_i - \bar{y})^2}
+$$
 
 ---
 
@@ -95,7 +115,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}, \qquad \tex
 | Model | Validation Split | RMSE (THB) | MAE (THB) | $R^2$ |
 |---|---|---:|---:|---:|
 | **LightGBM Forecast (Raw THB)** | Jul 25–31 (Chronological) | **55.99** | **8.87** | **0.9989** |
-| LightGBM Forecast ($\ln(1+y)$) | Jul 25–31 (Chronological) | 61.23 | 9.60 | 0.9987 |
+| LightGBM Forecast — $\ln(1 + y)$ | Jul 25–31 (Chronological) | 61.23 | 9.60 | 0.9987 |
 | Ridge Regression (Raw THB) | Jul 25–31 (Chronological) | 62.50 | 10.75 | 0.9986 |
 | Baseline 3: Last Observed Price (Jul 24) | Jul 25–31 (Chronological) | 123.76 | 11.10 | 0.9946 |
 | Baseline 2: Listing Median (Jul 1–24) | Jul 25–31 (Chronological) | 130.35 | 14.25 | 0.9940 |
@@ -173,35 +193,3 @@ cd ml
 .\.venv\Scripts\Activate.ps1
 python train.py
 ```
-
----
-
-## Deployment
-
-### 1. Backend (FastAPI — `ml/`)
-- **Root Directory:** `ml`
-- **Build Command:**
-  ```bash
-  pip install -r requirements.txt
-  ```
-- **Start Command:**
-  ```bash
-  uvicorn api:app --host 0.0.0.0 --port $PORT
-  ```
-- **Optional Environment Variable:**
-  ```env
-  ALLOWED_ORIGINS=https://your-frontend-domain.com
-  ```
-
-### 2. Frontend (Next.js — `web/`)
-- **Root Directory:** `web`
-- **Environment Variable** *(must be set before building)*:
-  ```env
-  NEXT_PUBLIC_API_URL=https://your-backend-domain.com
-  ```
-- **Build & Start Commands:**
-  ```bash
-  npm install
-  npm run build
-  npm run start
-  ```
